@@ -1,0 +1,234 @@
+{
+    "meta": {
+        "currency": "RUB",
+        "timezone": "Europe/Moscow",
+        "loyalty_percent": 5
+    },
+    "legal_entities": [
+        {
+            "id": "llc-sportpit",
+            "name": "ООО «СпортПит»"
+        },
+        {
+            "id": "ip-ivanov",
+            "name": "ИП Иванов А. А."
+        }
+    ],
+    "categories": [
+        {
+            "id": "sport-nutrition",
+            "name": "Спортивное питание",
+            "parent_id": null,
+            "hidden": false,
+            "promotion": {
+                "percent": 10,
+                "starts_on": "2026-12-01",
+                "ends_on": "2026-12-31"
+            }
+        },
+        {
+            "id": "protein",
+            "name": "Протеин",
+            "parent_id": "sport-nutrition",
+            "hidden": false
+        },
+        {
+            "id": "creatine",
+            "name": "Креатин",
+            "parent_id": "sport-nutrition",
+            "hidden": false
+        },
+        {
+            "id": "bcaa",
+            "name": "BCAA и аминокислоты",
+            "parent_id": "sport-nutrition",
+            "hidden": false
+        },
+        {
+            "id": "merch",
+            "name": "Мерч",
+            "parent_id": null,
+            "hidden": false,
+            "promotion": {
+                "percent": 15,
+                "starts_on": "2026-11-20",
+                "ends_on": "2026-12-20"
+            }
+        },
+        {
+            "id": "apparel",
+            "name": "Одежда",
+            "parent_id": "merch",
+            "hidden": false
+        },
+        {
+            "id": "accessories",
+            "name": "Аксессуары",
+            "parent_id": "merch",
+            "hidden": false
+        },
+        {
+            "id": "sale",
+            "name": "Распродажа",
+            "parent_id": null,
+            "hidden": false,
+            "promotion": {
+                "percent": 20,
+                "starts_on": "2026-12-01",
+                "ends_on": "2027-01-15"
+            }
+        },
+        {
+            "id": "archive",
+            "name": "Архив",
+            "parent_id": null,
+            "hidden": true,
+            "promotion": {
+                "percent": 50,
+                "starts_on": "2026-01-01",
+                "ends_on": "2026-12-31"
+            }
+        }
+    ],
+    "products": [
+        {
+            "id": "whey-900",
+            "sku": "NUT-WHEY-900",
+            "name": "Протеин Whey Gold 900 г",
+            "price": 3490,
+            "category_ids": ["protein"],
+            "legal_entity_id": "llc-sportpit"
+        },
+        {
+            "id": "whey-1800",
+            "sku": "NUT-WHEY-1800",
+            "name": "Протеин Whey Gold 1800 г",
+            "price": 5990,
+            "category_ids": ["protein"],
+            "legal_entity_id": "llc-sportpit"
+        },
+        {
+            "id": "creatine-500",
+            "sku": "NUT-CREA-500",
+            "name": "Креатин моногидрат 500 г",
+            "price": 1490,
+            "category_ids": ["creatine"],
+            "legal_entity_id": "llc-sportpit"
+        },
+        {
+            "id": "bcaa-250",
+            "sku": "NUT-BCAA-250",
+            "name": "BCAA 2:1:1 250 г",
+            "price": 2190,
+            "category_ids": ["bcaa", "sale"],
+            "legal_entity_id": "llc-sportpit"
+        },
+        {
+            "id": "bar-60",
+            "sku": "NUT-BAR-60",
+            "name": "Протеиновый батончик 60 г",
+            "price": 190,
+            "category_ids": ["sport-nutrition"],
+            "legal_entity_id": "llc-sportpit"
+        },
+        {
+            "id": "shaker-700",
+            "sku": "MRC-SHAKER-700",
+            "name": "Шейкер SportPit 700 мл",
+            "price": 690,
+            "category_ids": ["accessories"],
+            "legal_entity_id": "ip-ivanov"
+        },
+        {
+            "id": "tee-black",
+            "sku": "MRC-TEE-BLK",
+            "name": "Футболка SportPit Black",
+            "price": 1990,
+            "category_ids": ["apparel"],
+            "legal_entity_id": "ip-ivanov"
+        },
+        {
+            "id": "hoodie-oversize",
+            "sku": "MRC-HOOD-OS",
+            "name": "Худи SportPit Oversize",
+            "price": 4590,
+            "category_ids": ["apparel", "sale"],
+            "legal_entity_id": "ip-ivanov"
+        },
+        {
+            "id": "cap-classic",
+            "sku": "MRC-CAP-CLSC",
+            "name": "Кепка SportPit Classic",
+            "price": 1290,
+            "category_ids": ["apparel", "archive"],
+            "legal_entity_id": "ip-ivanov"
+        },
+        {
+            "id": "straps-pro",
+            "sku": "MRC-STRAPS-PRO",
+            "name": "Кистевые ремни Pro",
+            "price": 890,
+            "category_ids": ["archive"],
+            "legal_entity_id": "ip-ivanov"
+        },
+        {
+            "id": "bottle-1l",
+            "sku": "MRC-BOTTLE-1L",
+            "name": "Бутылка для воды 1 л",
+            "price": 990,
+            "category_ids": ["accessories"],
+            "legal_entity_id": "ip-ivanov"
+        }
+    ],
+    "promo_codes": [
+        {
+            "code": "SPORT10",
+            "percent": 10,
+            "starts_on": "2026-01-01",
+            "ends_on": "2026-12-31",
+            "min_order_total": 3000
+        },
+        {
+            "code": "NEWYEAR15",
+            "percent": 15,
+            "starts_on": "2026-12-01",
+            "ends_on": "2026-12-31",
+            "min_order_total": 10000
+        },
+        {
+            "code": "BIGORDER20",
+            "percent": 20,
+            "starts_on": "2026-11-01",
+            "ends_on": "2027-01-31",
+            "min_order_total": 20000
+        },
+        {
+            "code": "NOLIMIT7",
+            "percent": 7,
+            "starts_on": "2026-01-01",
+            "ends_on": "2026-12-31",
+            "min_order_total": null
+        },
+        {
+            "code": "EXPIRED5",
+            "percent": 5,
+            "starts_on": "2025-01-01",
+            "ends_on": "2025-12-31",
+            "min_order_total": null
+        }
+    ],
+    "delivery": {
+        "standard_cost": 490,
+        "express_cost": 1290,
+        "free_from": 10000
+    },
+    "gift": {
+        "threshold": 10000,
+        "product": {
+            "id": "gift-shaker-700",
+            "sku": "GIFT-SHAKER-700",
+            "name": "Шейкер SportPit 700 мл (подарок)",
+            "legal_entity_id": "ip-ivanov"
+        }
+    }
+}
