@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Корзина — SportPit</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <style>
+        :root {
+            --bg: #f4f5f7;
+            --card: #ffffff;
+            --text: #1c1f24;
+            --muted: #6b7280;
+            --accent: #e11d48;
+            --accent-dark: #be123c;
+            --border: #e5e7eb;
+            --ok: #047857;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        [v-cloak] { display: none; }
+
+        header {
+            background: #111827;
+            color: #fff;
+            padding: 18px 24px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 0.02em;
+        }
+
+        header span { color: #9ca3af; font-weight: 400; }
+
+        main {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+            gap: 20px;
+            max-width: 1080px;
+            margin: 24px auto;
+            padding: 0 16px 48px;
+        }
+
+        @media (max-width: 800px) {
+            main { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        h2 { margin: 0 0 14px; font-size: 18px; }
+
+        .product {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .product:last-child { border-bottom: none; }
+
+        .name { font-weight: 600; }
+
+        .meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: var(--accent-dark);
+            border-radius: 999px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge.gift { background: #d1fae5; color: var(--ok); }
+
+        .qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty button {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .qty button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+        .qty button:disabled { opacity: 0.4; cursor: default; }
+
+        .controls { display: grid; gap: 10px; margin: 14px 0; }
+
+        .controls label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+
+        .controls input[type="text"] {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .controls select {
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        .primary {
+            width: 100%;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .primary:hover { background: var(--accent-dark); }
+        .primary:disabled { opacity: 0.6; cursor: default; }
+
+        .error {
+            margin: 12px 0 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #fef2f2;
+            color: #b91c1c;
+            font-size: 14px;
+        }
+
+        .summary { margin-top: 16px; }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 0;
+            font-size: 14px;
+        }
+
+        .row s { color: var(--muted); margin-right: 6px; }
+
+        .row.total {
+            border-top: 1px solid var(--border);
+            margin-top: 8px;
+            padding-top: 12px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .muted { color: var(--muted); }
+
+        .small { font-size: 12px; }
+
+        .gift {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #ecfdf5;
+            color: var(--ok);
+            font-size: 14px;
+        }
+
+        h3 {
+            margin: 18px 0 6px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+        }
+
+        .empty { color: var(--muted); font-size: 14px; }
+    </style>
+</head>
+<body>
+<div id="app" v-cloak>
+    <header>
+        <h1>SportPit <span>— корзина</span></h1>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Каталог</h2>
+
+            <p v-if="catalogError" class="error">{{ catalogError }}</p>
+            <p v-if="!catalog && !catalogError" class="empty">Загружаем каталог…</p>
+
+            <div v-for="product in visibleProducts" :key="product.id" class="product">
+                <div>
+                    <div class="name">{{ product.name }}</div>
+                    <div class="meta">
+                        <span>{{ formatMoney(product.price) }}</span>
+                        <span v-if="product.max_discount_percent > 0" class="badge">
+                            до −{{ product.max_discount_percent }}%
+                        </span>
+                    </div>
+                </div>
+                <div class="qty">
+                    <button type="button" @click="changeQuantity(product.id, -1)" :disabled="quantityOf(product.id) === 0">−</button>
+                    <span>{{ quantityOf(product.id) }}</span>
+                    <button type="button" @click="changeQuantity(product.id, 1)">+</button>
+                </div>
+            </div>
+        </section>
+
+        <aside class="panel">
+            <h2>Корзина</h2>
+
+            <p v-if="cartLines.length === 0" class="empty">Добавьте товары из каталога.</p>
+
+            <div v-else class="controls">
+                <label>
+                    <input type="checkbox" v-model="registered" @change="calculate">
+                    Зарегистрированный покупатель (−5%)
+                </label>
+
+                <label>
+                    Доставка:
+                    <select v-model="deliveryMethod" @change="calculate">
+                        <option value="standard">Стандартная</option>
+                        <option value="express">Экспресс</option>
+                    </select>
+                </label>
+
+                <label>
+                    Промокод:
+                    <input type="text" v-model.trim="promoCode" placeholder="SPORT10" @keyup.enter="calculate">
+                </label>
+
+                <button type="button" class="primary" :disabled="loading" @click="calculate">
+                    {{ loading ? 'Считаем…' : 'Пересчитать' }}
+                </button>
+            </div>
+
+            <p v-if="error" class="error">{{ error }}</p>
+
+            <div v-if="result" class="summary">
+                <div v-for="item in result.items" :key="item.product_id + '-' + item.is_gift" class="row">
+                    <span>
+                        {{ item.name }}
+                        <span v-if="item.quantity > 1" class="muted">× {{ item.quantity }}</span>
+                        <span v-if="item.is_gift" class="badge gift">подарок</span>
+                    </span>
+                    <span>
+                        <s v-if="item.discount_total > 0">{{ formatMoney(item.base_total) }}</s>
+                        {{ formatMoney(item.total) }}
+                    </span>
+                </div>
+
+                <div v-if="result.promo_code" class="row">
+                    <span>Промокод {{ result.promo_code.code }}</span>
+                    <span>−{{ formatMoney(result.promo_code.discount) }}</span>
+                </div>
+
+                <div class="row">
+                    <span>Доставка</span>
+                    <span>{{ result.delivery.is_free ? 'бесплатно' : formatMoney(result.delivery.price) }}</span>
+                </div>
+
+                <div class="row total">
+                    <span>Итого</span>
+                    <span>{{ formatMoney(result.totals.grand_total) }}</span>
+                </div>
+
+                <div v-if="result.gift" class="gift">Подарок: {{ result.gift.name }}</div>
+
+                <h3>Платежи</h3>
+                <div v-for="payment in result.payments" :key="payment.legal_entity_id" class="row">
+                    <span>{{ payment.legal_entity_name }}</span>
+                    <span>{{ formatMoney(payment.amount) }}</span>
+                </div>
+
+                <p class="muted small">Расчёт на {{ formatDate(result.calculated_at) }}</p>
+            </div>
+        </aside>
+    </main>
+</div>
+
+<script>
+    const { createApp } = Vue;
+
+    createApp({
+        data() {
+            return {
+                catalog: null,
+                catalogError: null,
+                quantities: {},
+                registered: false,
+                deliveryMethod: 'standard',
+                promoCode: '',
+                result: null,
+                error: null,
+                loading: false,
+            };
+        },
+
+        computed: {
+            visibleProducts() {
+                if (!this.catalog) {
+                    return [];
+                }
+
+                const byId = new Map(this.catalog.categories.map((category) => [category.id, category]));
+
+                const isHidden = (categoryId) => {
+                    const seen = new Set();
+                    let category = byId.get(categoryId);
+
+                    while (category) {
+                        if (seen.has(category.id)) {
+                            break;
+                        }
+
+                        seen.add(category.id);
+
+                        if (category.hidden) {
+                            return true;
+                        }
+
+                        category = category.parent_id ? byId.get(category.parent_id) : null;
+                    }
+
+                    return false;
+                };
+
+                return this.catalog.products.filter((product) =>
+                    product.category_ids.length === 0 || !product.category_ids.every(isHidden)
+                );
+            },
+
+            cartLines() {
+                return this.visibleProducts.filter((product) => this.quantityOf(product.id) > 0);
+            },
+        },
+
+        mounted() {
+            this.fetchCatalog();
+        },
+
+        methods: {
+            async fetchCatalog() {
+                try {
+                    const response = await fetch('/api/catalog');
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        this.catalogError = (data.error && data.error.message) || 'Не удалось загрузить каталог.';
+                        return;
+                    }
+
+                    this.catalog = data;
+                } catch (e) {
+                    this.catalogError = 'Не удалось загрузить каталог.';
+                }
+            },
+
+            quantityOf(productId) {
+                return this.quantities[productId] || 0;
+            },
+
+            changeQuantity(productId, delta) {
+                const next = Math.min(999, Math.max(0, this.quantityOf(productId) + delta));
+                this.quantities[productId] = next;
+
+                if (this.cartLines.length === 0) {
+                    this.result = null;
+                    this.error = null;
+                    return;
+                }
+
+                this.calculate();
+            },
+
+            async calculate() {
+                const items = this.cartLines.map((product) => ({
+                    product_id: product.id,
+                    quantity: this.quantityOf(product.id),
+                }));
+
+                if (items.length === 0) {
+                    this.result = null;
+                    this.error = null;
+                    return;
+                }
+
+                this.loading = true;
+                this.error = null;
+
+                try {
+                    const response = await fetch('/api/cart/calculate', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            items: items,
+                            customer: { is_registered: this.registered },
+                            delivery: { method: this.deliveryMethod },
+                            promo_code: this.promoCode || null,
+                        }),
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        this.result = null;
+                        this.error = (data.error && data.error.message) || 'Не удалось рассчитать корзину.';
+                        return;
+                    }
+
+                    this.result = data;
+                } catch (e) {
+                    this.result = null;
+                    this.error = 'Не удалось связаться с сервером.';
+                } finally {
+                    this.loading = false;
+                }
+            },
+
+            formatMoney(value) {
+                return new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
+            },
+
+            formatDate(value) {
+                return new Date(value).toLocaleString('ru-RU', {
+                    timeZone: 'Europe/Moscow',
+                    dateStyle: 'short',
+                    timeStyle: 'short',
+                });
+            },
+        },
+    }).mount('#app');
+</script>
+</body>
+</html>
